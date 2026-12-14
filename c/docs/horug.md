@@ -418,7 +418,7 @@ typedef struct horug_log_ll {
     horug_log_node *head;           // Pointer to the first node in log
     horug_log_node *tail;           // Pointer to last created node in log
     int total_nodes;                // Total number of nodes in log
-}
+} horug_log_ll;
 ```
 
 
