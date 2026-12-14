@@ -407,6 +407,7 @@ mealy *mealy_erase(
 mealy_map_node *mealy_add_out(
     mealy_map_ll *map,          // The linked list map containing transitions
     char *output,               // Transition output to fill nodes with
+    bool corresp,               // Tells if value is correspondant
     int out_start,              // Start point to fill with output
     int out_finish,             // Finish point to fill with output
     bool debug                  // Debugging mode (ON/OFF)
@@ -429,6 +430,7 @@ mealy_map_node *mealy_add_out(
 bool mealy_set_else_out(
     mealy *target_mealy,                // Target MEALY
     char *output,                       // Output to configure
+    bool corresp,                       // Tells if value is correspondant
     int cur_state_index,                // Current state index
     bool debug                          // Debugging mode (ON/OFF)
 );
@@ -437,44 +439,6 @@ bool mealy_set_else_out(
 1. Move to the particular state as per its index number.
 2. Allocate memory to store the ELSE output there.
 3. Copy the supplied output in argument to store it there.
-
-
-
-
-### 2.23 <u>MEALY Add Correspondant Output</u>:
-
-```c
-// mealy/mealy_map/mealy_add_corresp_out.c
-/* Used for adding correspondant output of a transition to map's node. */
-
-mealy_map_node *mealy_add_corresp_out(
-    mealy_map_ll *map,          // The linked list map containing transitions
-    bool corresp,               // Correspondant value to fill nodes with
-    int corresp_start,          // Start point to fill with correspondant
-    int corresp_finish,         // Finish point to fill with correspondant
-    bool debug                  // Debugging mode (ON/OFF)
-);
-```
-
-1. Check if the start & finish point go out of bound as per available number of nodes, or mismatch in order.
-    2. If yes, display error.
-    3. If not, continue with flow.
-4. Traverse to the node from where to start.
-5. Fill every node from there to finish with the index.
-
-
-### 2.24 <u>MOORE Set ELSE Correspondant Output</u>:
-
-```c
-// mealy/mealy_func/mealy_set_corresp_else_out.c
-/* Sets output as corresponding symbol for given ELSE transition. */
-
-bool mealy_set_corresp_else_out(
-    mealy *target_mealy,                // Target MEALY
-    int cur_state_index,                // Current state index
-    bool debug                          // Debugging mode (ON/OFF)
-);
-```
 
 
 

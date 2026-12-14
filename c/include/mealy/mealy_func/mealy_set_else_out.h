@@ -27,6 +27,7 @@
 bool mealy_set_else_out(
     mealy *target_mealy,                // Target MEALY
     char *output,                       // Output to configure
+    bool corresp,                       // Tells if value is correspondant
     int cur_state_index,                // Current state index
     bool debug                          // Debugging mode (ON/OFF)
 );

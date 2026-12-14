@@ -34,7 +34,7 @@ typedef struct mealy_state {
     mealy_map_ll map;                       // Symbols to state transition map
     int else_trans;                         // Index of ELSE transition symbol
     char *else_out;                         // Output from ELSE transition
-    bool corresp;                           // Tells if ELSE output is correspondant
+    bool else_corresp;                      // Tells if ELSE output is correspondant
     int total_trans;                        // Number of transitions current state makes
 } mealy_state;
 

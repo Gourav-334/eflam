@@ -17,7 +17,7 @@
 
 /* Used for adding index of a transition state to map's node. */
 
-mealy_map_node *mealy_add_out(mealy_map_ll *map, char *output, int out_start, int out_finish, bool debug)
+mealy_map_node *mealy_add_out(mealy_map_ll *map, char *output, bool corresp, int out_start, int out_finish, bool debug)
 {
     /* Variables & constants */
 
@@ -85,6 +85,16 @@ mealy_map_node *mealy_add_out(mealy_map_ll *map, char *output, int out_start, in
         /* Copying string to the allocated memory. */
 
         strcpy(cur_node->output, output);
+
+
+
+
+
+        /* Keeping record about whether the output was corresponding. */
+
+        cur_node -> corresp = corresp;
+
+
 
 
         

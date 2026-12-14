@@ -26,7 +26,7 @@ typedef struct mealy_map_node {
     char *sym;                  // Symbol string
     int trans;                  // Transition state index
     char *output;               // Output for the particular transition
-    bool *corresp;              // Tells if the correspondance rule is applied
+    bool corresp;               // Tells if the correspondance rule is applied
     mealy_map_node *next;       // Pointer to next node
 } mealy_map_node;
 

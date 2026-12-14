@@ -18,7 +18,7 @@
 
 /* Sets ELSE output for given transition. */
 
-bool mealy_set_else_out(mealy *target_mealy, char *output, int cur_state_index, bool debug)
+bool mealy_set_else_out(mealy *target_mealy, char *output, bool corresp, int cur_state_index, bool debug)
 {
     /* Variables & constants */
 
@@ -65,6 +65,12 @@ bool mealy_set_else_out(mealy *target_mealy, char *output, int cur_state_index, 
     /* Copying string to ELSE output of the string. */
 
     strcpy(cur_state_addr->else_out, output);
+
+
+
+    /* Telling whether the ELSE output is correspondant. */
+
+    cur_state_addr -> else_corresp = corresp;
 
 
 

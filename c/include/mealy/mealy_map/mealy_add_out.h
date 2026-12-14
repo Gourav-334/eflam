@@ -28,6 +28,7 @@
 mealy_map_node *mealy_add_out(
     mealy_map_ll *map,          // The linked list map containing transitions
     char *output,               // Transition output to fill nodes with
+    bool corresp,               // Tells if value is correspondant
     int out_start,              // Start point to fill with output
     int out_finish,             // Finish point to fill with output
     bool debug                  // Debugging mode (ON/OFF)
