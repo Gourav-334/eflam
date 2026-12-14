@@ -252,19 +252,22 @@ void horug_stop_state_feed(
 /* Passes a string through HORUG byte processor to check where it stops. */
 
 horug_state *horug_str_test(
-    horug target_horug,                 // Target HORUG
+    horug target_horug,             // Target HORUG
     char *symbols[],                // Array of strings
     int total_sym,                  // Total number of strings
+    horug_log_ll *log_tape,         // Log tape linked list
     bool debug                      // Debugging mode (ON/OFF)
 );
 ```
 
 1. Give an error if there is no START state for the HORUG.
-2. Begin from the START state.
-3. Move from one state to another based on the corresponding address to the string in transition list.
-4. If none of the strings in transition list matches to current string & there is no ELSE transition, return this DUMP state.
-5. Keep doing it until exhaust of all the strings.
-6. Return the address of stop state at last.
+2. Make a new node and fill it with START state's details.
+3. Begin parsing from the START state.
+4. Move from one state to another based on the corresponding address to the string in transition list.
+5. If none of the strings in transition list matches to current string & there is no ELSE transition, return this DUMP state.
+6. Whichever state the transition is being made, add it to current log node's field, and make new to fill it with details.
+7. Keep doing it until exhaust of all the strings.
+8. Return the address of stop state at last.
 
 
 ### 2.14 <u>HORUG Machine Viewer</u>:
