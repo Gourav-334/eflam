@@ -101,6 +101,7 @@ bool char_to_str_pump(char **str, char c, int *str_size, bool debug)
         else if (*(*str + *str_size - 1)!='\0')     // If there is no terminator in string
         {
             alloc_ret = realloc(*str, ((size_t)(*str_size + 1))*sizeof(char));
+            *str = alloc_ret;
         }
 
 
@@ -137,10 +138,12 @@ bool char_to_str_pump(char **str, char c, int *str_size, bool debug)
         if (*(*str + *str_size - 1)=='\0')          // If string already contains terminator
         {
             alloc_ret = realloc(*str, ((size_t)(*str_size + 1))*sizeof(char));
+            *str = alloc_ret;
         }
         else if (*(*str + *str_size - 1)!='\0')     // If there is no terminator in string
         {
             alloc_ret = realloc(*str, ((size_t)(*str_size + 2))*sizeof(char));
+            *str = alloc_ret;
         }
 
 

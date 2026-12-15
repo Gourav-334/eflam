@@ -1,6 +1,6 @@
 /* Including required headers. */
 
-#include "../include/eflam_moore.h"
+#include "../include/eflam_horug.h"
 #include "../include/eflam_utils.h"
 
 #include <stdio.h>
@@ -15,22 +15,22 @@ int main(int argc, char *argv[])
 {
     /* Code to be tested. */
 
-    moore my_moore = {.start_state = -1, .total_states = 0, .states = NULL};
-    sym_tape_ll tape = {.head = NULL, .tail = NULL, .total_cells = 0};
-
+    horug my_horug = {.start_state=-1, .total_states=0, .states=NULL};
     char *filepaths[] = {"eflam_codes/print.eflam"};
-    char *inputs[] = {"1","0","2","+","-","*","/"};
-    // char *symbols1[] = {"print", "(", " ", "\t", "\"", "\""};
-    // char *symbols2[] = {"print", "\n", "(", " ", "\t", "\"", "let", "\"", ")", "\n", "print"};
+    horug_create(&my_horug, filepaths, 1, false);
 
-    moore_create(&my_moore, filepaths, 1, false);
-    moore_machine_view(my_moore);
+    FILE *fptr = fopen("eflam_codes/mylang.lng", "r");
+    char *fstream = NULL; int size = 0, i=0;
     
-    moore_str_test(my_moore, inputs, &tape, 7, true);
-    sym_tape_view(tape);
+    while (!feof(fptr)) {char_to_str_pump(&fstream, fgetc(fptr), &size, false);}
 
-    char **str_arr = NULL;
-    sym_tape_to_str_arr(tape, &str_arr, true);
+    char **symbols = NULL;
+    char_serial(fstream, &symbols, false);
+
+    horug_log_ll record = {.head=NULL, .tail=NULL, .total_nodes=0};
+
+    horug_str_test(my_horug, symbols, size, &record, true);
+    horug_log_view(record);
 
 
 

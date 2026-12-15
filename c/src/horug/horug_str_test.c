@@ -136,8 +136,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
                 /* Updating log with transition information. */
 
-                log_tape -> tail -> sym = malloc((size_t)(strlen(trav->sym))*sizeof(char));
-                strcpy(log_tape->tail->sym, trav->sym);
+                log_tape -> tail -> sym = malloc((size_t)(strlen(symbols[i]))*sizeof(char));
+                strcpy(log_tape->tail->sym, symbols[i]);
 
                 log_tape -> tail -> trans_state = malloc((size_t)(strlen(next_state_addr->name))*sizeof(char));
                 strcpy(log_tape->tail->trans_state, next_state_addr->name);
@@ -195,8 +195,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
                     /* Updating log with transition information. */
 
-                    log_tape -> tail -> sym = malloc((size_t)(strlen(trav->sym))*sizeof(char));
-                    strcpy(log_tape->tail->sym, trav->sym);
+                    log_tape -> tail -> sym = malloc((size_t)(strlen(symbols[i]))*sizeof(char));
+                    strcpy(log_tape->tail->sym, symbols[i]);
 
                     log_tape -> tail -> trans_state = malloc((size_t)(strlen(next_state_addr->name))*sizeof(char));
                     strcpy(log_tape->tail->trans_state, next_state_addr->name);

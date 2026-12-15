@@ -1,37 +1,13 @@
-# A basic Mealy machine that accepts `print("STRING")` codes.
+# A basic DFA that accepts `print("STRING")` codes.
 
-
-$0$ {'S','A'} |
-    (' ','\n','\t')$0$ ['ALPHA'],
-    ('print')$1$ ['BETA'],
-    (@)$-1$ ['ERROR-1'];
-
-
-$1$ |
-    (' ','\t')$1$ ['CHARLIE'],
-    ('(')$2$ ['DELTA'],
-    (@)$-2$ ['ERROR-2'];
-
-
-$2$ |
-    (' ','\t')$2$ ['ECHO'],
-    ('"')$3$ ['FOXTROT'],
-    (@)$-3$ ['ERROR-3'];
-
-
-$3$ |
-    ('"')$4$ ['GOLF'],
-    (@)$3$ ['HOTEL'];
-
-
-$4$ |
-    (' ','\t')$4$ ['INDIA'],
-    (')')$5$ ['PRINT_STR'],
-    (@)$-4$ ['ERROR-4'];
-
-
-$5$ {'A'} |
-    ('\n')$0$ ['JULIETTE'],
-    (' ','\t')$5$ ['KILO'],
-    (@)$-5$ ['ERROR-5'];
-
+$start$ {'S','A'} | ('p')$p$, (' ','\n','\t')$start$, (@)$unknown-1$;
+$p$ | ('r')$pr$, (@)$unknown-2$;
+$pr$ | ('i')$pri$, (@)$unknown-3$;
+$pri$ | ('n')$prin$, (@)$unknown-4$;
+$prin$ | ('t')$print$, (@)$unknown-5$;
+$print$ | ('(')$print($, (' ','\n','\t')$print$, (@)$unknown-6$;
+$print($ | ('"')$print("$, (' ','\n','\t')$print($, (@)$unknown-7$;
+$print("$ | ('"')$print(""$, (@)$store_str$;
+$store_str$ | ('"')$print(""$, (@)$store_str$;
+$print(""$ | (')')$print("")$, (' ','\n','\t')$print(""$, (@)$unknown-8$;
+$print("")$ | ('\n')$start$, (' ','\t')$print("")$, (@)$unknown-9$;
