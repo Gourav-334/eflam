@@ -395,7 +395,7 @@ horug *horug_erase(
 9. Free the HORUG itself.
 
 
-### 2.21 <u>HORUG Log Node<u>:
+### 2.21 <u>HORUG Log Node (Structure)<u>:
 
 ```c
 // horug/horug_log/horug_log_node.h
@@ -411,7 +411,7 @@ typedef struct horug_log_node {
 ```
 
 
-### 2.22 <u>HORUG Log Linked List</u>:
+### 2.22 <u>HORUG Log Linked List (Structure)</u>:
 
 ```c
 // horug/horug_log/horug_log_ll.h
@@ -423,6 +423,22 @@ typedef struct horug_log_ll {
     int total_nodes;                // Total number of nodes in log
 } horug_log_ll;
 ```
+
+
+### 2.23 <u>HORUG Log Viewer</u>:
+
+```c
+// horug/horug_log/horug_log_view.h
+/* Views all the logs and their fields serially. */
+
+void horug_log_view(
+    horug_log_ll *target_log        // Address to particular log to view
+);
+```
+
+1. Start from the head for as many times as the number of nodes are.
+2. Keep decorator/separater before and after the texts.
+3. View every field (current state, type, symbol, transition state, address of next node).
 
 
 
