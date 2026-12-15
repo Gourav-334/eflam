@@ -109,6 +109,29 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
         log_tape -> head = log_tape -> tail;
     }
+    else if (debug==false)
+    {
+        /* Adding first node to tail. */
+
+        log_tape -> tail = malloc(sizeof(horug_log_node));
+
+
+        log_tape -> tail -> cur_state = malloc(
+            (size_t)(strlen(cur_state_addr->name))*sizeof(char)
+        );
+        strcpy(log_tape->tail->cur_state, cur_state_addr->name);
+
+        log_tape -> tail -> type[START_STATE] = cur_state_addr -> type[START_STATE];
+        log_tape -> tail -> type[ACCEPT_STATE] = cur_state_addr -> type[ACCEPT_STATE];
+        log_tape -> tail -> sym = NULL;
+        log_tape -> tail -> trans_state = NULL;
+        log_tape -> tail -> next = NULL;
+
+        (log_tape -> total_nodes)++;
+
+
+        log_tape -> head = log_tape -> tail;
+    }
 
 
 

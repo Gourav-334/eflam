@@ -10,4 +10,5 @@ $print($ | ('"')$print("$, (' ','\n','\t')$print($, (@)$unknown-7$;
 $print("$ | ('"')$print(""$, (@)$store_str$;
 $store_str$ | ('"')$print(""$, (@)$store_str$;
 $print(""$ | (')')$print("")$, (' ','\n','\t')$print(""$, (@)$unknown-8$;
-$print("")$ | ('\n')$start$, (' ','\t')$print("")$, (@)$unknown-9$;
+$print("")$ | ('\n')$start$, (' ','\t')$print("") $, (@)$unknown-9$;
+$print("") $ | ('\n')$start$, (' ','\t')$print("") $, (@)$unknown-10$;
