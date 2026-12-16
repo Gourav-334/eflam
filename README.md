@@ -35,8 +35,8 @@
 │   ├── horug_map/
 |   |   ├── horug_add_sym
 |   |   ├── horug_add_trans
-|   |   ├── moore_map_ll
-|   |   ├── moore_map_node
+|   |   ├── horug_map_ll
+|   |   ├── horug_map_node
 |   |   └── horug_map_view
 |   |
 |   ├── horug_create
