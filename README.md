@@ -34,6 +34,11 @@
 |   |   ├── horug_sym_pump_insp
 |   |   └── horug_trans_state_insp
 |   |
+|   ├── horug_log/
+|   |   ├── horug_log_ll
+|   |   ├── horug_log_node
+|   |   └── horug_log_view
+|   |
 │   ├── horug_map/
 |   |   ├── horug_add_sym
 |   |   ├── horug_add_trans
@@ -47,12 +52,6 @@
 |   └── horug_str_test
 |
 ├── utils/
-│   ├── sym_tape/
-|   |   ├── add_cell_to_tape
-|   |   ├── sym_tape_cell
-|   |   ├── sym_tape_ll
-|   |   └── sym_tape_view
-|   |
 |   ├── char_to_str_pump
 |   └── str_to_arr_pump
 |
