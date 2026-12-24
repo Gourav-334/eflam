@@ -58,17 +58,31 @@ PRIOR $string$ > $comment$ > $general$;
 
 
 ```
-├── leet/
-|   ├── leet_file_hand/
-|   |   ├── leet_file_loc
-|   |   └── leet_file_load
+├── leet_file_hand/
+|   ├── leet_file_loc
+|   └── leet_file_load
+|
+├── leet_engine/
+|   ├── leet_byte_proc
+|   └── leet_stop_state_feed
+|
+├── leet_structs/
+|   ├── leet_env/
+|   |   ├── leet_env_ll
+|   |   └── leet_env_node
 |   |
-|   ├── leet_engine/
-|   |   ├── leet_byte_proc
-|   |   └── leet_stop_state_feed
+|   ├── leet_del/
+|   |   ├── leet_del_ll
+|   |   └── leet_del_node
 |   |
-|   ├── leet_structs
-|   |   ├── leet_env
+|   ├── leet_prior/
+|   |   ├── leet_prior_ll
+|   |   └── leet_prior_node
+|   |
+|   └── leet_lexer
+|
+├── leet_creater
+└── leet_tokenizer
 ```
 
 ---
