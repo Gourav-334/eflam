@@ -1,0 +1,14 @@
+# Code to extract lexemes from a Python's print & comments.
+
+ENV $general$ = '(S)(?)(E)';
+ENV $string$ = '"(?)"';
+ENV $comment$ = '#(?)\n';
+
+DEL $gen_del$ = {' '.e, '\n'.i, '\t'.e};
+DEL $str_del$ = {'"'.i};
+
+LOCK $general$ WITH $gen_del$;
+LOCK $string$ WITH $str_del$;
+LOCK $comment$ AS WHOLE.e;
+
+PRIOR $string$ > $comment$ > $general$;

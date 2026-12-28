@@ -85,4 +85,25 @@ PRIOR $string$ > $comment$ > $general$;
 └── leet_tokenizer
 ```
 
+
+
+## 4. Implementation
+
+
+### 4.1 <u>File Locator</u>:
+
+```h
+/* Checks if all the provided files exist. */
+
+bool leet_locate_file(
+    char *filepaths[],      // Every filepaths
+    int total_files,        // Total number of files
+    bool debug              // Debugging mode (ON/OFF)
+);
+```
+
+1. Go through the list of given filepaths one-by-one.
+2. Check if they exist (considering the path is relative to executable).
+3. After going through all the files, operation is successful only if all the files exist.
+
 ---
