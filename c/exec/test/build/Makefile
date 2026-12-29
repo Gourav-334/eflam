@@ -129,6 +129,30 @@ test/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/build
 .PHONY : test/fast
 
+home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.o: home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.o
+.PHONY : home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.o
+
+# target to build an object file
+home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.o
+.PHONY : home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.o
+
+home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.i: home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.i
+.PHONY : home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.i
+
+# target to preprocess a source file
+home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.i
+.PHONY : home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.i
+
+home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.s: home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.s
+.PHONY : home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.s
+
+# target to generate assembly for a file
+home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.s
+.PHONY : home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.c.s
+
 home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_loc.o: home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_loc.c.o
 .PHONY : home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_loc.o
 
@@ -177,6 +201,30 @@ home/gouraarav/myProjects/eflam/c/src/test.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/home/gouraarav/myProjects/eflam/c/src/test.c.s
 .PHONY : home/gouraarav/myProjects/eflam/c/src/test.c.s
 
+home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.o: home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.o
+.PHONY : home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.o
+
+# target to build an object file
+home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.o
+.PHONY : home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.o
+
+home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.i: home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.i
+.PHONY : home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.i
+
+# target to preprocess a source file
+home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.i
+.PHONY : home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.i
+
+home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.s: home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.s
+.PHONY : home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.s
+
+# target to generate assembly for a file
+home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.s
+.PHONY : home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -186,12 +234,18 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.o"
+	@echo "... home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.i"
+	@echo "... home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_load.s"
 	@echo "... home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_loc.o"
 	@echo "... home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_loc.i"
 	@echo "... home/gouraarav/myProjects/eflam/c/src/leet/leet_file_hand/leet_file_loc.s"
 	@echo "... home/gouraarav/myProjects/eflam/c/src/test.o"
 	@echo "... home/gouraarav/myProjects/eflam/c/src/test.i"
 	@echo "... home/gouraarav/myProjects/eflam/c/src/test.s"
+	@echo "... home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.o"
+	@echo "... home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.i"
+	@echo "... home/gouraarav/myProjects/eflam/c/src/utils/char_to_str_pump.s"
 .PHONY : help
 
 

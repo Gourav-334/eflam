@@ -106,4 +106,22 @@ bool leet_locate_file(
 2. Check if they exist (considering the path is relative to executable).
 3. After going through all the files, operation is successful only if all the files exist.
 
+
+### 4.2 <u>File Loader</u>:
+
+```h
+/* Loads all the files into a common string. */
+
+bool leet_load_file(
+    char *filepaths[],      // Every filepaths
+    int total_files,        // Total number of files
+    char **fstream,         // File stream container
+    bool debug              // Debugging mode (ON/OFF)
+);
+```
+
+1. Check if the file stream is currently active/used.
+2. Go through the list of given filepaths one-by-one.
+3. Allocate memory to store what the current file requires & append the content.
+
 ---

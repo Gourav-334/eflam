@@ -395,7 +395,7 @@ horug *horug_erase(
 9. Free the HORUG itself.
 
 
-### 2.21 <u>HORUG Log Node (Structure)<u>:
+### 2.21 <u>HORUG Log Node (Structure)</u>:
 
 ```c
 // horug/horug_log/horug_log_node.h

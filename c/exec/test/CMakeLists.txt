@@ -8,4 +8,7 @@ add_executable(test
     ../../src/test.c
 
     ../../src/leet/leet_file_hand/leet_file_loc.c
+    ../../src/leet/leet_file_hand/leet_file_load.c
+
+    ../../src/utils/char_to_str_pump.c
 )
