@@ -1,2 +1,7 @@
+#include "sym_tape/add_cell_to_tape.h"
+#include "sym_tape/sym_tape_cell.h"
+#include "sym_tape/sym_tape_ll.h"
+#include "sym_tape/sym_tape_to_str_arr.h"
+#include "sym_tape/sym_tape_view.h"
 #include "utils/char_to_str_pump.h"
 #include "utils/char_serial.h"
