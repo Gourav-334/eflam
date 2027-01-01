@@ -102,7 +102,12 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
 
         final_state = horug_byte_proc(target_horug, filepaths[i], buff, debug);
 
-        if (debug==true)
+        if (final_state==false)
+        {
+            printf("ERROR (%s):%d :: Cancelling process for HORUG code errors...\n", file, __LINE__);
+            return false;
+        }
+        else if (debug==true)
         {
             printf("STAT (%s):%d :: bytes=%ld, final_state=%d\n", file, __LINE__, bytes, final_state);
         }
