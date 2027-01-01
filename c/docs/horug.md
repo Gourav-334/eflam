@@ -441,6 +441,21 @@ void horug_log_view(
 3. View every field (current state, type, symbol, transition state, address of next node).
 
 
+### 2.24 <u>HORUG Log Cleaner</u>:
+
+```c
+// horug/horug_log/horug_log_clean.h
+/* Cleans the entire log in case of a failure. */
+
+void horug_log_clean(
+    horug_log_ll *target_log,       // Address to particular log to clear
+    bool debug                      // Debugging mode (ON/OFF)
+);
+```
+
+1. For every node present fully or partially, free members which point to something.
+
+
 
 ## 3. Test Cases & Benchmarks
 

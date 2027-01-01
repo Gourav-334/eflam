@@ -107,6 +107,9 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
         if (final_state==CANCEL_STATE)
         {
             printf("ERROR (%s):%d :: Cancelling process for HORUG code errors...\n", file, __LINE__);
+            fclose(fptr);
+            horug_erase(target_horug, debug);
+
             return false;
         }
         else if (debug==true)

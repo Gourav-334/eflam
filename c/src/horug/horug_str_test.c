@@ -1,6 +1,7 @@
 /* Including required headers. */
 
 #include "../../include/horug/horug_str_test.h"
+#include "../../include/horug/horug_log/horug_log_clean.h"
 
 #include <stdio.h>              // To get access to basic I/O functions
 #include <string.h>             // To compare string against each other
@@ -35,6 +36,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
     if (target_horug.start_state<0)
     {
         printf("ERROR (%s):%d :: HORUG at %p does not contain a start state!\n", file, __LINE__, (void*)&target_horug);
+        horug_log_clean(log_tape, debug);
+
         return NULL;
     }
     else if (debug==true)
@@ -71,6 +74,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
         if (log_tape->tail->next==NULL)
         {
             printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->next\n", file, __LINE__);
+            horug_log_clean(log_tape, debug);
+
             return NULL;
         }
         else if (debug==true)
@@ -90,6 +95,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
         if (log_tape->tail->cur_state==NULL)
         {
             printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->cur_state\n", file, __LINE__);
+            horug_log_clean(log_tape, debug);
+
             return NULL;
         }
         else if (debug==true)
@@ -125,6 +132,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
         if (log_tape->tail==NULL)
         {
             printf("ERROR (%s):%d :: Failed allocation for log_tape->tail\n", file, __LINE__);
+            horug_log_clean(log_tape, debug);
+
             return NULL;
         }
         else if (debug==true)
@@ -142,6 +151,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
         if (log_tape->tail->cur_state==NULL)
         {
             printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->cur_state\n", file, __LINE__);
+            horug_log_clean(log_tape, debug);
+
             return NULL;
         }
         else if (debug==true)
@@ -198,6 +209,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                 if (log_tape->tail->sym==NULL)
                 {
                     printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->sym\n", file, __LINE__);
+                    horug_log_clean(log_tape, debug);
+
                     return NULL;
                 }
                 else if (debug==true)
@@ -215,6 +228,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                 if (log_tape->tail->trans_state==NULL)
                 {
                     printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->trans_state\n", file, __LINE__);
+                    horug_log_clean(log_tape, debug);
+
                     return NULL;
                 }
                 else if (debug==true)
@@ -232,6 +247,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                 if (log_tape->tail->next==NULL)
                 {
                     printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->next\n", file, __LINE__);
+                    horug_log_clean(log_tape, debug);
+
                     return NULL;
                 }
                 else if (debug==true)
@@ -251,6 +268,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                 if (log_tape->tail->cur_state==NULL)
                 {
                     printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->cur_state\n", file, __LINE__);
+                    horug_log_clean(log_tape, debug);
+
                     return NULL;
                 }
                 else if (debug==true)
@@ -311,6 +330,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     if (log_tape->tail->sym==NULL)
                     {
                         printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->sym\n", file, __LINE__);
+                        horug_log_clean(log_tape, debug);
+
                         return NULL;
                     }
                     else if (debug==true)
@@ -328,6 +349,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     if (log_tape->tail->trans_state==NULL)
                     {
                         printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->trans_state\n", file, __LINE__);
+                        horug_log_clean(log_tape, debug);
+
                         return NULL;
                     }
                     else if (debug==true)
@@ -345,6 +368,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     if (log_tape->tail->next==NULL)
                     {
                         printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->next\n", file, __LINE__);
+                        horug_log_clean(log_tape, debug);
+
                         return NULL;
                     }
                     else if (debug==true)
@@ -364,6 +389,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     if (log_tape->tail->cur_state==NULL)
                     {
                         printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->cur_state\n", file, __LINE__);
+                        horug_log_clean(log_tape, debug);
+                        
                         return NULL;
                     }
                     else if (debug==true)
