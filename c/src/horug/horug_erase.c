@@ -63,8 +63,8 @@ horug *horug_erase(horug *target_horug, bool debug)
             }
 
 
-            if (cur->sym!=NULL) free(cur->sym);
-            free(cur);
+            if (cur->sym!=NULL) {free(cur->sym); cur->sym = NULL;}
+            free(cur); cur = NULL;
 
             cur = next;
         }
@@ -74,14 +74,21 @@ horug *horug_erase(horug *target_horug, bool debug)
         /* Freeing pointer members inside this state. */
 
         if (((target_horug->states)+i)->name!=NULL)
+        {
             free(((target_horug->states)+i)->name);
+            ((target_horug->states)+i)->name = NULL;
+        }
     }
 
 
 
     /* Freeing pointer members inside the HORUG. */
 
-    if (target_horug->states!=NULL) free(target_horug->states);
+    if (target_horug->states!=NULL)
+    {
+        free(target_horug->states);
+        target_horug->states = NULL;
+    }
     target_horug -> total_states = 0;
 
 

@@ -22,11 +22,11 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
 {
     /* Variables & constants */
 
-    char *file = "horug_create.c\0";          // Name of this source file.
+    char *file = "horug_create.c\0";        // Name of this source file.
     char *buff = NULL;                      // Buffer to load filestreams into.
     FILE *fptr = NULL;                      // File pointer which accesses the file.
     long bytes;                             // Number of bytes file contains.
-    int final_state;                         // Final state at which the machine stops.
+    int final_state;                        // Final state at which the machine stops.
 
 
 
@@ -64,7 +64,7 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
 
         /* Loading the bytes in file to the buffer. */
 
-        buff = malloc(bytes*sizeof(char));
+        buff = malloc((bytes+1)*sizeof(char));
 
 
         if (buff==NULL)

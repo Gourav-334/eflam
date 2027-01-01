@@ -104,9 +104,6 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
         log_tape -> tail -> next = NULL;
 
         (log_tape -> total_nodes)++;
-
-
-        log_tape -> head = log_tape -> tail;
     }
     else if (log_tape->head==NULL)
     {
@@ -340,7 +337,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
 
                     log_tape -> tail -> cur_state = malloc(
-                        (size_t)(strlen(cur_state_addr->name))*sizeof(char)
+                        (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
                     );
 
                     if (log_tape->tail->cur_state==NULL)
