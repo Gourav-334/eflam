@@ -93,6 +93,7 @@ horug_map_node *horug_add_sym(horug_map_ll *map, char *sym, bool debug)
 
     strcpy(new_node->sym, sym);        // Copying argument symbol to created node
     new_node -> trans = -1;            // -ve transition initially to avoid false +ve
+    new_node -> next = NULL;
 
 
     if (debug==true)

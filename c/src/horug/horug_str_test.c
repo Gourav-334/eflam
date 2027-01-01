@@ -242,10 +242,10 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                 log_tape -> tail = log_tape -> tail -> next;
 
 
-                // TAIL'S CURRENT STATE
+                // NEW TAIL'S CURRENT STATE
 
                 log_tape -> tail -> cur_state = malloc(
-                    (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
+                    (size_t)(strlen(next_state_addr->name)+1)*sizeof(char)
                 );
 
                 if (log_tape->tail->cur_state==NULL)
@@ -258,7 +258,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     printf("OK (%s):%d :: Allocation for log_tape->tail->cur_state successful.\n", file, __LINE__);
                 }
 
-                strcpy(log_tape->tail->cur_state, cur_state_addr->name);
+                strcpy(log_tape->tail->cur_state, next_state_addr->name);
 
 
                 log_tape -> tail -> type[START_STATE] = next_state_addr -> type[START_STATE];
@@ -355,10 +355,10 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     log_tape -> tail = log_tape -> tail -> next;
 
 
-                    // TAIL'S CURRENT STATE
+                    // NEW TAIL'S CURRENT STATE
 
                     log_tape -> tail -> cur_state = malloc(
-                        (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
+                        (size_t)(strlen(next_state_addr->name)+1)*sizeof(char)
                     );
 
                     if (log_tape->tail->cur_state==NULL)
@@ -371,7 +371,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                         printf("OK (%s):%d :: Allocation for log_tape->tail->cur_state successful.\n", file, __LINE__);
                     }
 
-                    strcpy(log_tape->tail->cur_state, cur_state_addr->name);
+                    strcpy(log_tape->tail->cur_state, next_state_addr->name);
 
 
                     log_tape -> tail -> type[START_STATE] = next_state_addr -> type[START_STATE];
