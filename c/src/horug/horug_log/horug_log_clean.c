@@ -2,6 +2,9 @@
 
 #include "../../../include/horug/horug_log/horug_log_clean.h"
 
+#include <stdio.h>          // For debugging purposes
+#include <stdlib.h>         // For freeing memory
+
 
 
 
@@ -40,11 +43,13 @@ void horug_log_clean(horug_log_ll *target_log, bool debug)
         prev = trav;
         trav = trav -> next;
         free(prev);
+
+        target_log -> head = NULL;
     }
 
 
 
-    /* Cleaning middle nodes. */
+    /* Cleaning mid & tail nodes. */
 
     while (trav!=NULL)
     {
@@ -62,25 +67,6 @@ void horug_log_clean(horug_log_ll *target_log, bool debug)
     }
 
     trav = target_log -> tail;
-
-
-
-    /* Clearing contents of tail (if any). */
-
-    if (target_log->tail!=NULL)
-    {
-        if (debug==true)
-            printf("STAT (%s):%d :: Freeing TAIL node at %p\n", file, __LINE__);
-        
-
-        if (trav->cur_state!=NULL) free(trav->cur_state);
-        if (trav->sym!=NULL) free(trav->sym);
-        if (trav->trans_state!=NULL) free(trav->trans_state);
-
-        prev = trav;
-        trav = trav -> next;
-        free(prev);
-    }
 
 
 
