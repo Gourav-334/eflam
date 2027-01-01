@@ -30,7 +30,7 @@ These directories are generally divided into these key parts:
 
 Directories and files are named in format of `horug_*/` or `horug_*.*`, where `*` can contain any stream of legal characters used in naming file on ***Linux*** distributions. You can discard directories that are irrelavant to you language or required tools, in order to save space.
 
-Users are advised to keep their EFLAM code files with extension of `.eflam` to keep them recognizable within their projects, though there is no restriction on the extension.
+Users are advised to keep their HORUG code files with extension of `.horg` to keep them recognizable within their projects, though there is no restriction on the extension.
 
 
 ### 3.2 Grammar Rules
@@ -76,7 +76,7 @@ $5${'A'} | ('\n')$0$, (' ','\t')$5$, (@)$-5$;
 |`#`|Commenter|
 |`$`|State enclosers|
 |`{`,`}`|Type enclosers|
-|`\|`|Transition operator|
+|`|`|Transition operator|
 |`(`,`)`|Symbols enclosers|
 |`,`|Comma|
 |`@`|Other director|
@@ -104,7 +104,7 @@ horug my_horug = {.start_state=-1, .total_states=0, .states=NULL};
 
 /* Providing path to EFLAM code files. */
 
-char *filepaths[] = {"eflam_codes/print.eflam", "../../main_dir/lexer.eflam"};
+char *filepaths[] = {"eflam_codes/print.horg", "../../main_dir/lexer.horg"};
 
 
 /* Creating the DFA as per mentioned code:

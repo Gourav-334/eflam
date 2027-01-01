@@ -12,6 +12,7 @@
 #include "horug/horug_log/horug_log_node.h"
 #include "horug/horug_log/horug_log_ll.h"
 #include "horug/horug_log/horug_log_view.h"
+#include "horug/horug_log/horug_log_clean.h"
 #include "horug/horug_map/horug_add_sym.h"
 #include "horug/horug_map/horug_add_trans.h"
 #include "horug/horug_map/horug_map_ll.h"
