@@ -54,22 +54,48 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
     /* Checking if logs are empty or apparently filled up. */
 
-    if (log_tape->head!=NULL && debug==true)
+    if (log_tape->head!=NULL)
     {
-        printf("WARN (%s):%d :: HORUG log tape apparently contains data, will append.\n", file, __LINE__);
+        if (debug==true)
+        {
+            printf("WARN (%s):%d :: HORUG log tape apparently contains data, will append.\n", file, __LINE__);
+        }
 
 
 
         /* Appending node to the tail. */
 
         log_tape -> tail -> next = malloc(sizeof(horug_log_node));
+
+        if (log_tape->tail->next==NULL)
+        {
+            printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->next\n", file, __LINE__);
+            return NULL;
+        }
+        else if (debug==true)
+        {
+            printf("OK (%s):%d :: Allocation for log_tape->tail->next successful.\n", file, __LINE__);
+        }
+
         log_tape -> tail = log_tape -> tail -> next;
 
 
         log_tape -> tail -> cur_state = malloc(
-            (size_t)(strlen(cur_state_addr->name))*sizeof(char)
+            (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
         );
+
+        if (log_tape->tail->cur_state==NULL)
+        {
+            printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->cur_state\n", file, __LINE__);
+            return NULL;
+        }
+        else if (debug==true)
+        {
+            printf("OK (%s):%d :: Allocation for log_tape->tail->cur_state successful.\n", file, __LINE__);
+        }
+
         strcpy(log_tape->tail->cur_state, cur_state_addr->name);
+
 
         log_tape -> tail -> type[START_STATE] = cur_state_addr -> type[START_STATE];
         log_tape -> tail -> type[ACCEPT_STATE] = cur_state_addr -> type[ACCEPT_STATE];
@@ -82,9 +108,12 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
         log_tape -> head = log_tape -> tail;
     }
-    else if (debug==true)
+    else if (log_tape->head==NULL)
     {
-        printf("STAT (%s):%d :: HORUG log tape is apparently fresh.\n", file, __LINE__);
+        if (debug==true)
+        {
+            printf("STAT (%s):%d :: HORUG log tape is apparently fresh.\n", file, __LINE__);
+        }
 
 
 
@@ -92,34 +121,33 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
         log_tape -> tail = malloc(sizeof(horug_log_node));
 
-
-        log_tape -> tail -> cur_state = malloc(
-            (size_t)(strlen(cur_state_addr->name))*sizeof(char)
-        );
-        strcpy(log_tape->tail->cur_state, cur_state_addr->name);
-
-        log_tape -> tail -> type[START_STATE] = cur_state_addr -> type[START_STATE];
-        log_tape -> tail -> type[ACCEPT_STATE] = cur_state_addr -> type[ACCEPT_STATE];
-        log_tape -> tail -> sym = NULL;
-        log_tape -> tail -> trans_state = NULL;
-        log_tape -> tail -> next = NULL;
-
-        (log_tape -> total_nodes)++;
-
-
-        log_tape -> head = log_tape -> tail;
-    }
-    else if (debug==false)
-    {
-        /* Adding first node to tail. */
-
-        log_tape -> tail = malloc(sizeof(horug_log_node));
+        if (log_tape->tail==NULL)
+        {
+            printf("ERROR (%s):%d :: Failed allocation for log_tape->tail\n", file, __LINE__);
+            return NULL;
+        }
+        else if (debug==true)
+        {
+            printf("OK (%s):%d :: Allocation for log_tape->tail successful.\n", file, __LINE__);
+        }
 
 
         log_tape -> tail -> cur_state = malloc(
-            (size_t)(strlen(cur_state_addr->name))*sizeof(char)
+            (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
         );
+
+        if (log_tape->tail->cur_state==NULL)
+        {
+            printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->cur_state\n", file, __LINE__);
+            return NULL;
+        }
+        else if (debug==true)
+        {
+            printf("OK (%s):%d :: Allocation for log_tape->tail->cur_state successful.\n", file, __LINE__);
+        }
+
         strcpy(log_tape->tail->cur_state, cur_state_addr->name);
+
 
         log_tape -> tail -> type[START_STATE] = cur_state_addr -> type[START_STATE];
         log_tape -> tail -> type[ACCEPT_STATE] = cur_state_addr -> type[ACCEPT_STATE];
@@ -159,20 +187,67 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
                 /* Updating log with transition information. */
 
-                log_tape -> tail -> sym = malloc((size_t)(strlen(symbols[i]))*sizeof(char));
+                log_tape -> tail -> sym = malloc((size_t)(strlen(symbols[i])+1)*sizeof(char));
+
+                if (log_tape->tail->sym==NULL)
+                {
+                    printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->sym\n", file, __LINE__);
+                    return NULL;
+                }
+                else if (debug==true)
+                {
+                    printf("OK (%s):%d :: Allocation for log_tape->tail->sym successful.\n", file, __LINE__);
+                }
+
                 strcpy(log_tape->tail->sym, symbols[i]);
 
-                log_tape -> tail -> trans_state = malloc((size_t)(strlen(next_state_addr->name))*sizeof(char));
+
+                log_tape -> tail -> trans_state = malloc((size_t)(strlen(next_state_addr->name)+1)*sizeof(char));
+
+                if (log_tape->tail->trans_state==NULL)
+                {
+                    printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->trans_state\n", file, __LINE__);
+                    return NULL;
+                }
+                else if (debug==true)
+                {
+                    printf("OK (%s):%d :: Allocation for log_tape->tail->trans_state successful.\n", file, __LINE__);
+                }
+
                 strcpy(log_tape->tail->trans_state, next_state_addr->name);
 
+
                 log_tape -> tail -> next = malloc(sizeof(horug_log_node));
+
+                if (log_tape->tail->next==NULL)
+                {
+                    printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->next\n", file, __LINE__);
+                    return NULL;
+                }
+                else if (debug==true)
+                {
+                    printf("OK (%s):%d :: Allocation for log_tape->tail->next successful.\n", file, __LINE__);
+                }
+
                 log_tape -> tail = log_tape -> tail -> next;
 
 
                 log_tape -> tail -> cur_state = malloc(
-                    (size_t)(strlen(cur_state_addr->name))*sizeof(char)
+                    (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
                 );
+
+                if (log_tape->tail->cur_state==NULL)
+                {
+                    printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->cur_state\n", file, __LINE__);
+                    return NULL;
+                }
+                else if (debug==true)
+                {
+                    printf("OK (%s):%d :: Allocation for log_tape->tail->cur_state successful.\n", file, __LINE__);
+                }
+
                 strcpy(log_tape->tail->cur_state, next_state_addr->name);
+
 
                 log_tape -> tail -> type[START_STATE] = next_state_addr -> type[START_STATE];
                 log_tape -> tail -> type[ACCEPT_STATE] = next_state_addr -> type[ACCEPT_STATE];
@@ -218,20 +293,68 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
                     /* Updating log with transition information. */
 
-                    log_tape -> tail -> sym = malloc((size_t)(strlen(symbols[i]))*sizeof(char));
+                    log_tape -> tail -> sym = malloc((size_t)(strlen(symbols[i])+1)*sizeof(char));
+
+                    if (log_tape->tail->sym==NULL)
+                    {
+                        printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->sym\n", file, __LINE__);
+                        return NULL;
+                    }
+                    else if (debug==true)
+                    {
+                        printf("OK (%s):%d :: Allocation for log_tape->tail->sym successful.\n", file, __LINE__);
+                    }
+
                     strcpy(log_tape->tail->sym, symbols[i]);
 
-                    log_tape -> tail -> trans_state = malloc((size_t)(strlen(next_state_addr->name))*sizeof(char));
+
+                    log_tape -> tail -> trans_state = malloc((size_t)(strlen(next_state_addr->name)+1)*sizeof(char));
+
+                    if (log_tape->tail->trans_state==NULL)
+                    {
+                        printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->trans_state\n", file, __LINE__);
+                        return NULL;
+                    }
+                    else if (debug==true)
+                    {
+                        printf("OK (%s):%d :: Allocation for log_tape->tail->trans_state successful.\n", file, __LINE__);
+                    }
+
                     strcpy(log_tape->tail->trans_state, next_state_addr->name);
 
+
                     log_tape -> tail -> next = malloc(sizeof(horug_log_node));
+
+                    if (log_tape->tail->next==NULL)
+                    {
+                        printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->next\n", file, __LINE__);
+                        return NULL;
+                    }
+                    else if (debug==true)
+                    {
+                        printf("OK (%s):%d :: Allocation for log_tape->tail->next successful.\n", file, __LINE__);
+                    }
+
                     log_tape -> tail = log_tape -> tail -> next;
+
 
 
                     log_tape -> tail -> cur_state = malloc(
                         (size_t)(strlen(cur_state_addr->name))*sizeof(char)
                     );
+
+                    if (log_tape->tail->cur_state==NULL)
+                    {
+                        printf("ERROR (%s):%d :: Failed allocation for log_tape->tail->cur_state\n", file, __LINE__);
+                        return NULL;
+                    }
+                    else if (debug==true)
+                    {
+                        printf("OK (%s):%d :: Allocation for log_tape->tail->cur_state successful.\n", file, __LINE__);
+                    }
+
                     strcpy(log_tape->tail->cur_state, next_state_addr->name);
+
 
                     log_tape -> tail -> type[START_STATE] = next_state_addr -> type[START_STATE];
                     log_tape -> tail -> type[ACCEPT_STATE] = next_state_addr -> type[ACCEPT_STATE];

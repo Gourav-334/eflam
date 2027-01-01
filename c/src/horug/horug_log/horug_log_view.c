@@ -34,11 +34,11 @@ void horug_log_view(horug_log_ll target_log)
 
     for (int i=0; i<target_log.total_nodes; i++)
     {
-        printf("Current state: %s\n", trav->cur_state);
+        if (trav->cur_state!=NULL) printf("Current state: %s\n", trav->cur_state);
         printf("Type (start): %d\n", trav->type[START_STATE]);
         printf("Type (accept): %d\n", trav->type[ACCEPT_STATE]);
-        printf("Symbol passed: %s\n", trav->sym);
-        printf("Transitioned to: %s\n", trav->trans_state);
+        if (trav->sym!=NULL) printf("Symbol passed: %s\n", trav->sym);
+        if (trav->trans_state!=NULL) printf("Transitioned to: %s\n", trav->trans_state);
         printf("Next state address: %p\n\n", trav->next);
 
         trav = trav -> next;

@@ -2,6 +2,7 @@
 
 #include "../../include/horug/horug_create.h"
 #include "../../include/horug/horug_engine/horug_byte_proc.h"
+#include "../../include/horug/horug_erase.h"
 
 #include <stdio.h>              // For using standard I/O facilities
 #include <stdlib.h>             // To allow usage of memory management functions
@@ -42,6 +43,8 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
         if (fptr==NULL)
         {
             printf("ERROR (%s):%d :: File filepaths[%d]=\"%s\" failed to open!\n", file, __LINE__, i, filepaths[i]);
+            horug_erase(target_horug, debug);
+
             return false;
         }
         else if (debug==true)
@@ -67,6 +70,9 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
         if (buff==NULL)
         {
             printf("ERROR (%s):%d :: Memory allocation for buffer failed!\n", file, __LINE__);
+            fclose(fptr);
+            horug_erase(target_horug, debug);
+
             return false;
         }
         else if (debug==true)
@@ -96,7 +102,10 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
 
         final_state = horug_byte_proc(target_horug, filepaths[i], buff, debug);
 
-        if (debug==true) {printf("STAT (%s):%d :: bytes=%ld, final_state=%d\n", file, __LINE__, bytes, final_state);}
+        if (debug==true)
+        {
+            printf("STAT (%s):%d :: bytes=%ld, final_state=%d\n", file, __LINE__, bytes, final_state);
+        }
 
 
 

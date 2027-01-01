@@ -81,7 +81,7 @@ horug *horug_erase(horug *target_horug, bool debug)
 
     /* Freeing pointer members inside the HORUG. */
 
-    free(target_horug->states);
+    if (target_horug->states!=NULL) free(target_horug->states);
     target_horug -> total_states = 0;
 
 
