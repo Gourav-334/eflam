@@ -83,7 +83,7 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
 
         
         fread(buff, 1, bytes, fptr);
-        char_to_str_pump(&buff, '\0', (int)&bytes, debug);
+        char_to_str_pump(&buff, '\0', (int*)&bytes, debug);
 
 
 
