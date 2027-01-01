@@ -3,6 +3,7 @@
 #include "../../include/horug/horug_create.h"
 #include "../../include/horug/horug_engine/horug_byte_proc.h"
 #include "../../include/horug/horug_erase.h"
+#include "../../include/utils/char_to_str_pump.h"
 
 #include <stdio.h>              // For using standard I/O facilities
 #include <stdlib.h>             // To allow usage of memory management functions
@@ -64,7 +65,7 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
 
         /* Loading the bytes in file to the buffer. */
 
-        buff = malloc((bytes+1)*sizeof(char));
+        buff = malloc(bytes*sizeof(char));
 
 
         if (buff==NULL)
@@ -82,6 +83,7 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
 
         
         fread(buff, 1, bytes, fptr);
+        char_to_str_pump(&buff, '\0', bytes, debug);
 
 
 
@@ -102,7 +104,7 @@ bool horug_create(horug *target_horug, char *filepaths[], int file_count, bool d
 
         final_state = horug_byte_proc(target_horug, filepaths[i], buff, debug);
 
-        if (final_state==false)
+        if (final_state==CANCEL_STATE)
         {
             printf("ERROR (%s):%d :: Cancelling process for HORUG code errors...\n", file, __LINE__);
             return false;

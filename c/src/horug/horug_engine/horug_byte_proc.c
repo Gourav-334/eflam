@@ -465,7 +465,7 @@ int horug_byte_proc(horug *target_horug, char *filepath, char *fstream, bool deb
 
             printf("ERROR (%s):%d :: Halting processing for an issue, keep debug mode ON to know it in details.\n", file, __LINE__);
 
-            return false;
+            return CANCEL_STATE;
         }
     }
 

@@ -64,6 +64,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
 
         /* Appending node to the tail. */
+        // TAIL'S NEXT
 
         log_tape -> tail -> next = malloc(sizeof(horug_log_node));
 
@@ -79,6 +80,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
         log_tape -> tail = log_tape -> tail -> next;
 
+
+        // TAIL'S CURRENT STATE
 
         log_tape -> tail -> cur_state = malloc(
             (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
@@ -115,6 +118,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
 
         /* Adding first node to tail. */
+        // TAIL ITSELF
 
         log_tape -> tail = malloc(sizeof(horug_log_node));
 
@@ -128,6 +132,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
             printf("OK (%s):%d :: Allocation for log_tape->tail successful.\n", file, __LINE__);
         }
 
+
+        // TAIL'S CURRENT STATE
 
         log_tape -> tail -> cur_state = malloc(
             (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
@@ -145,6 +151,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
         strcpy(log_tape->tail->cur_state, cur_state_addr->name);
 
+
+        // TAIL'S TYPES, SYMBOL, TRANSITION STATE, NEXT
 
         log_tape -> tail -> type[START_STATE] = cur_state_addr -> type[START_STATE];
         log_tape -> tail -> type[ACCEPT_STATE] = cur_state_addr -> type[ACCEPT_STATE];
@@ -183,6 +191,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
 
                 /* Updating log with transition information. */
+                // TAIL'S SYMBOL
 
                 log_tape -> tail -> sym = malloc((size_t)(strlen(symbols[i])+1)*sizeof(char));
 
@@ -199,6 +208,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                 strcpy(log_tape->tail->sym, symbols[i]);
 
 
+                // TAIL'S TRANSITION STATE
+
                 log_tape -> tail -> trans_state = malloc((size_t)(strlen(next_state_addr->name)+1)*sizeof(char));
 
                 if (log_tape->tail->trans_state==NULL)
@@ -213,6 +224,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
                 strcpy(log_tape->tail->trans_state, next_state_addr->name);
 
+
+                // TAIL'S NEXT
 
                 log_tape -> tail -> next = malloc(sizeof(horug_log_node));
 
@@ -229,6 +242,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                 log_tape -> tail = log_tape -> tail -> next;
 
 
+                // TAIL'S CURRENT STATE
+
                 log_tape -> tail -> cur_state = malloc(
                     (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
                 );
@@ -243,7 +258,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     printf("OK (%s):%d :: Allocation for log_tape->tail->cur_state successful.\n", file, __LINE__);
                 }
 
-                strcpy(log_tape->tail->cur_state, next_state_addr->name);
+                strcpy(log_tape->tail->cur_state, cur_state_addr->name);
 
 
                 log_tape -> tail -> type[START_STATE] = next_state_addr -> type[START_STATE];
@@ -289,6 +304,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
 
                     /* Updating log with transition information. */
+                    // TAIL'S SYMBOL
 
                     log_tape -> tail -> sym = malloc((size_t)(strlen(symbols[i])+1)*sizeof(char));
 
@@ -305,6 +321,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     strcpy(log_tape->tail->sym, symbols[i]);
 
 
+                    // TAIL'S TRANSITION STATE
+
                     log_tape -> tail -> trans_state = malloc((size_t)(strlen(next_state_addr->name)+1)*sizeof(char));
 
                     if (log_tape->tail->trans_state==NULL)
@@ -319,6 +337,8 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
 
                     strcpy(log_tape->tail->trans_state, next_state_addr->name);
 
+
+                    // TAIL'S NEXT
 
                     log_tape -> tail -> next = malloc(sizeof(horug_log_node));
 
@@ -335,6 +355,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                     log_tape -> tail = log_tape -> tail -> next;
 
 
+                    // TAIL'S CURRENT STATE
 
                     log_tape -> tail -> cur_state = malloc(
                         (size_t)(strlen(cur_state_addr->name)+1)*sizeof(char)
@@ -350,7 +371,7 @@ horug_state *horug_str_test(horug target_horug, char *symbols[], int total_sym, 
                         printf("OK (%s):%d :: Allocation for log_tape->tail->cur_state successful.\n", file, __LINE__);
                     }
 
-                    strcpy(log_tape->tail->cur_state, next_state_addr->name);
+                    strcpy(log_tape->tail->cur_state, cur_state_addr->name);
 
 
                     log_tape -> tail -> type[START_STATE] = next_state_addr -> type[START_STATE];

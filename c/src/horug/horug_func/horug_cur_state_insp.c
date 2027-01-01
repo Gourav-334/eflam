@@ -166,6 +166,7 @@ bool horug_cur_state_insp(
 
         cur_state_addr -> map.head = NULL;
         cur_state_addr -> map.tail = NULL;
+        cur_state_addr -> map.total_nodes = 0;
         cur_state_addr -> else_trans = -1;
         cur_state_addr -> total_trans = 0;
 

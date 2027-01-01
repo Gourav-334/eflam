@@ -161,6 +161,7 @@ bool horug_other_sym_insp (
 
             trans_state_addr -> map.head = NULL;
             trans_state_addr -> map.tail = NULL;
+            cur_state_addr -> map.total_nodes = 0;
             trans_state_addr -> else_trans = -1;
             trans_state_addr -> total_trans = 0;
         }

@@ -3,6 +3,8 @@
 #ifndef HORUG_MACHINE_H
     #define HORUG_MACHINE_H
 
+#define CANCEL_STATE -999
+
 
 
 

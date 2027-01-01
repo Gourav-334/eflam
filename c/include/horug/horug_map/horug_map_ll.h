@@ -25,7 +25,7 @@
 typedef struct horug_map_ll {
     horug_map_node *head;         // Pointer to head of linked list
     horug_map_node *tail;         // Pointer to tail of linked list
-    int total_nodes;            // Total count of nodes
+    int total_nodes;              // Total count of nodes
 } horug_map_ll;
 
 
