@@ -19,6 +19,7 @@ void horug_log_clean(horug_log_ll *target_log, bool debug)
 
     char *file = "horug_log_clean.c";
     horug_log_node *trav = target_log -> head;
+    horug_log_node *prev = NULL;
 
 
 
@@ -32,11 +33,13 @@ void horug_log_clean(horug_log_ll *target_log, bool debug)
             printf("STAT (%s):%d :: Freeing HEAD node at %p\n", file, __LINE__);
 
 
+        if (trav->cur_state!=NULL) free(trav->cur_state);
         if (trav->sym!=NULL) free(trav->sym);
         if (trav->trans_state!=NULL) free(trav->trans_state);
 
+        prev = trav;
         trav = trav -> next;
-        free(trav);
+        free(prev);
     }
 
 
@@ -49,11 +52,13 @@ void horug_log_clean(horug_log_ll *target_log, bool debug)
             printf("STAT (%s):%d :: Freeing MID node at %p\n", file, __LINE__);
         
 
+        if (trav->cur_state!=NULL) free(trav->cur_state);
         if (trav->sym!=NULL) free(trav->sym);
         if (trav->trans_state!=NULL) free(trav->trans_state);
 
+        prev = trav;
         trav = trav -> next;
-        free(trav);
+        free(prev);
     }
 
     trav = target_log -> tail;
@@ -68,10 +73,20 @@ void horug_log_clean(horug_log_ll *target_log, bool debug)
             printf("STAT (%s):%d :: Freeing TAIL node at %p\n", file, __LINE__);
         
 
+        if (trav->cur_state!=NULL) free(trav->cur_state);
         if (trav->sym!=NULL) free(trav->sym);
         if (trav->trans_state!=NULL) free(trav->trans_state);
 
+        prev = trav;
         trav = trav -> next;
-        free(trav);
+        free(prev);
     }
+
+
+
+
+
+    /* Resetting the count. */
+
+    target_log -> total_nodes = 0;
 }
